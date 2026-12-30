@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { ProductImage } from "@/features/catalog/types";
 import { ProductPhoto } from "./catalog-ui";
+import { ProductPlaceholder } from "./product-placeholder";
 
 export function ProductGallery({ images, name }: { images: ProductImage[]; name: string }) {
   const ordered = [...images].sort((a, b) => Number(b.is_primary) - Number(a.is_primary) || a.sort_order - b.sort_order);
@@ -11,7 +12,7 @@ export function ProductGallery({ images, name }: { images: ProductImage[]; name:
   const start = useRef<number | null>(null);
   const active = Math.min(index, Math.max(0, ordered.length - 1));
   const move = (step: number) => setIndex((current) => (Math.min(current, ordered.length - 1) + step + ordered.length) % ordered.length);
-  if (!ordered.length) return <div className="product-image">Imagen pendiente</div>;
+  if (!ordered.length) return <div className="product-image"><ProductPlaceholder /></div>;
   return <div className="gallery" role="region" aria-label={`Galería de ${name}`}>
     <div className="gallery-main" tabIndex={ordered.length > 1 ? 0 : undefined}
       onKeyDown={(event) => {

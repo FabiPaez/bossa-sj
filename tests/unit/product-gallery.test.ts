@@ -17,7 +17,7 @@ describe("galería de producto", () => {
 
   it("muestra un estado vacío sin controles", () => {
     const html = renderToStaticMarkup(createElement(ProductGallery, { images: [], name: "Cartera" }));
-    expect(html).toContain("Imagen pendiente");
+    expect(html).toContain("Imagen provisional BOSSA");
     expect(html).not.toContain("Foto siguiente");
   });
 });

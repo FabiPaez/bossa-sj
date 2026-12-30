@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { formatPrice } from "@/lib/format";
 import { primaryImage } from "@/features/catalog/filters";
 import type { CatalogResult, Category, Product } from "@/features/catalog/types";
+import { ProductPlaceholder } from "./product-placeholder";
 
 export function CatalogNotice({ state }: { state: Exclude<CatalogResult<unknown>["state"], "ready"> }) {
   return <p className="catalog-notice" role="status">
@@ -16,7 +17,7 @@ export function ProductCard({ product }: { product: Product }) {
     <article className="product-card">
       <Link href={`/productos/${product.slug}`}>
         <div className="product-image">
-          {image ? <ProductPhoto src={image.public_url} alt={image.alt_text || product.name} /> : <span>Imagen pendiente</span>}
+          {image ? <ProductPhoto src={image.public_url} alt={image.alt_text || product.name} /> : <ProductPlaceholder />}
           {product.stock_quantity === 0 && <span className="sold-out">Agotado</span>}
         </div>
         <h3>{product.name}</h3>
