@@ -6,6 +6,7 @@ import { ProductEditor } from "./product-editor";
 import { AdminProductList } from "./product-list";
 import { CategoryEditor } from "./category-editor";
 import { OrderEditor, type OrderUpdate } from "./order-editor";
+import { AdminOrderList } from "./order-list";
 import { CustomerList, type AdminCustomer } from "./customer-list";
 import { PaymentSettings } from "./payment-settings";
 import type { AdminCategory, AdminOrder, AdminProduct, CategoryEdit, ProductEdit } from "@/features/admin/types";
@@ -72,9 +73,7 @@ export function AdminWorkspace({ products, categories, orders, customers, paymen
     </section>}
     {tab === "Pedidos" && <section>
       <h2>Pedidos</h2>
-      <div className="admin-list">{orders.map((item) => <button key={item.id} type="button" onClick={() => setSelected(item.id)}>
-        #{item.order_number} · {item.guest_name}
-      </button>)}</div>
+      <AdminOrderList orders={orders} selected={selected} onSelect={setSelected} />
       {order && <OrderEditor key={order.id + order.order_status + order.payment_status} order={order} onSave={(value) => actions.updateOrder(order.id, value)} />}
     </section>}
     {tab === "Clientes" && <section><h2>Clientes</h2><CustomerList customers={customers} /></section>}
