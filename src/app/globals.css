@@ -144,6 +144,8 @@ del { color: var(--muted); font-size: .85em; margin-left: 5px; }
 .quantity-control button { width: 44px; height: 44px; border: 0; background: transparent; font-size: 20px; cursor: pointer; }
 .quantity-control button:disabled { opacity: .4; cursor: default; }
 .quantity-control span { min-width: 28px; text-align: center; }
+.add-cart { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.add-cart p { flex-basis: 100%; }
 .cart-summary { background: var(--ivory); padding: 22px; align-self: start; }
 .cart-summary h2, .checkout-result h2 { font-size: 32px; margin-bottom: 14px; }
 .cart-summary p { margin: 10px 0; color: var(--muted); }
