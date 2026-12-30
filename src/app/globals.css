@@ -109,6 +109,8 @@ del { color: var(--muted); font-size: .85em; margin-left: 5px; }
 .information-page > p:last-child { margin-top: 24px; line-height: 1.7; color: var(--muted); }
 .product-detail { display: grid; gap: 28px; }
 .gallery-main { aspect-ratio: 4 / 5; touch-action: pan-y; }
+.gallery-main:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.gallery-position { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
 .gallery-arrows { position: absolute; inset: 50% 8px auto; transform: translateY(-50%); display: flex; justify-content: space-between; pointer-events: none; }
 .gallery-arrows button { background: white; pointer-events: auto; }
 .gallery-thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; }
