@@ -8,6 +8,7 @@ import { checkoutSchema, type CheckoutInput, type OrderReceipt } from "@/feature
 import { formatPrice } from "@/lib/format";
 import type { PaymentInfo } from "@/features/checkout/payment-info";
 import { checkoutFieldErrors } from "@/features/checkout/field-errors";
+import { CheckoutSummary } from "./checkout-summary";
 
 function CheckoutField({ label, error, ...input }: InputHTMLAttributes<HTMLInputElement> & { label: string; error?: string }) {
   const errorId = `checkout-${input.name}-error`;
@@ -97,8 +98,7 @@ export function CheckoutForm({ paymentInfo }: { paymentInfo: PaymentInfo }) {
   </section>;
   if (!ready) return <p role="status">Cargando carrito…</p>;
   if (!items.length) return <p>Tu carrito está vacío. <Link className="inline-link" href="/catalogo">Explorar catálogo</Link></p>;
-  const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  return <div className="cart-layout">
+  return <div className="cart-layout checkout-layout">
     <form className="checkout-form" onSubmit={submit} onChange={(event) => {
       const name = event.target instanceof HTMLInputElement ? event.target.name : "";
       if (name && fieldErrors[name]) setFieldErrors((previous) => {
@@ -141,11 +141,6 @@ export function CheckoutForm({ paymentInfo }: { paymentInfo: PaymentInfo }) {
       <button className="solid-button" type="submit" disabled={pending}>{pending ? "Confirmando…" : retry ? "Reintentar confirmación" : "Confirmar pedido"}</button>
       {!retry && <Link className="inline-link" href="/carrito">Volver al carrito</Link>}
     </form>
-    <aside className="cart-summary">
-      <h2>Resumen</h2>
-      {items.map((item) => <p key={item.id}>{item.name} × {item.quantity}</p>)}
-      <strong>Subtotal estimado · {formatPrice(total)}</strong>
-      <p>Entrega pendiente de coordinación. El servidor confirmará el importe y el stock.</p>
-    </aside>
+    <CheckoutSummary items={items} canEdit={!pending && !retry} />
   </div>;
 }
