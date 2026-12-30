@@ -1,8 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
 import { checkoutSchema } from "@/features/checkout/schema";
+import { getSupabaseProjectUrl } from "@/lib/supabase-url";
 
 export async function POST(request: Request) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const url = getSupabaseProjectUrl();
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) return Response.json({ error: "La tienda todavía no está conectada." }, { status: 503 });
   let body: unknown;
