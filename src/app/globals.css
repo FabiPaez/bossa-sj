@@ -140,6 +140,10 @@ del { color: var(--muted); font-size: .85em; margin-left: 5px; }
 .cart-item-info { flex: 1; min-width: 120px; }
 .cart-controls { display: flex; align-items: center; gap: 16px; margin-top: 8px; }
 .cart-controls input { width: 65px; border: 1px solid #c7c4bf; padding: 5px; }
+.quantity-control { display: inline-flex; align-items: center; border: 1px solid var(--line); }
+.quantity-control button { width: 44px; height: 44px; border: 0; background: transparent; font-size: 20px; cursor: pointer; }
+.quantity-control button:disabled { opacity: .4; cursor: default; }
+.quantity-control span { min-width: 28px; text-align: center; }
 .cart-summary { background: var(--ivory); padding: 22px; align-self: start; }
 .cart-summary h2, .checkout-result h2 { font-size: 32px; margin-bottom: 14px; }
 .cart-summary p { margin: 10px 0; color: var(--muted); }

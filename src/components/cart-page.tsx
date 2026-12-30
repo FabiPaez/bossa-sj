@@ -16,6 +16,7 @@ export function CartPage() {
   const clear = useCart((state) => state.clear);
   const reconcile = useCart((state) => state.reconcile);
   const [notice, setNotice] = useState("");
+  const [confirmClear, setConfirmClear] = useState(false);
   useEffect(() => {
     if (!ready) return;
     const current = useCart.getState().items;
@@ -43,14 +44,23 @@ export function CartPage() {
           <p>{formatPrice(item.price)}</p>
           {item.stock < item.quantity && <p className="field-error">Stock disponible: {item.stock}. Ajustá la cantidad o quitá el producto.</p>}
           <div className="cart-controls">
-            <label>Cantidad <input type="number" min={1} max={Math.max(1, item.stock)} value={item.quantity}
-              onChange={(event) => setQuantity(item.id, Number(event.target.value))} /></label>
+            <div className="quantity-control" role="group" aria-label={`Cantidad de ${item.name}`}>
+              <button type="button" aria-label={`Reducir cantidad de ${item.name}`} disabled={item.quantity <= 1}
+                onClick={() => setQuantity(item.id, item.quantity - 1)}>−</button>
+              <span aria-live="polite">{item.quantity}</span>
+              <button type="button" aria-label={`Aumentar cantidad de ${item.name}`} disabled={item.quantity >= item.stock}
+                onClick={() => setQuantity(item.id, item.quantity + 1)}>+</button>
+            </div>
             <button type="button" className="inline-link" onClick={() => remove(item.id)}>Quitar</button>
           </div>
         </div>
         <strong>{formatPrice(item.price * item.quantity)}</strong>
       </li>)}</ul>
-      <button type="button" className="inline-link" onClick={clear}>Vaciar carrito</button>
+      {confirmClear ? <div className="cart-controls" role="group" aria-label="Confirmar vaciado">
+        <span>¿Vaciar el carrito?</span>
+        <button type="button" className="inline-link" onClick={() => { clear(); setConfirmClear(false); }}>Sí, vaciar</button>
+        <button type="button" className="inline-link" onClick={() => setConfirmClear(false)}>Cancelar</button>
+      </div> : <button type="button" className="inline-link" onClick={() => setConfirmClear(true)}>Vaciar carrito</button>}
     </div>
     <aside className="cart-summary">
       <h2>Resumen</h2><p>Subtotal · {formatPrice(total)}</p>
