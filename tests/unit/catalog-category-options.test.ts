@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { CatalogFilterForm } from "../../src/components/catalog-filters";
+import { CatalogCategories } from "../../src/components/catalog-categories";
 import { parseFilters } from "../../src/features/catalog/filters";
 import type { Category } from "../../src/features/catalog/types";
 
@@ -15,6 +16,17 @@ const categories: Category[] = [
 }));
 
 describe("categorías del filtro", () => {
+  it("ofrece enlaces de navegación para las categorías raíz", () => {
+    const html = renderToStaticMarkup(createElement(CatalogCategories, {
+      categories: [...categories, { ...categories[0], id: "child", slug: "subcategoria", parent_id: categories[0].id }],
+      selected: "relojes",
+    }));
+    expect(html).toContain('href="/categorias/carteras"');
+    expect(html).toContain('href="/categorias/relojes"');
+    expect(html).not.toContain("/categorias/subcategoria");
+    expect(html).toContain('aria-current="page"');
+  });
+
   it("muestra las cuatro categorías raíz recibidas", () => {
     const html = renderToStaticMarkup(createElement(CatalogFilterForm, { categories, filters: parseFilters({}) }));
     for (const category of categories) {

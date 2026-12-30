@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CatalogFilterForm } from "./catalog-filters";
+import { CatalogCategories } from "./catalog-categories";
 import { CatalogNotice, ProductCard } from "./catalog-ui";
 import { filterQuery, PAGE_SIZE, type CatalogFilters } from "@/features/catalog/filters";
 import { getCategories, getProducts } from "@/features/catalog/repository";
@@ -19,6 +20,7 @@ export async function CatalogPage({ filters, title = "Catálogo", description, c
         <h1>{title}</h1>
         {description && <p>{description}</p>}
       </div>
+      <CatalogCategories categories={list} selected={filters.category} />
       {childrenCategories.length > 0 && <nav className="subcategory-links" aria-label="Subcategorías">
         {childrenCategories.map((category) => <Link key={category.id} href={`/categorias/${category.slug}`}>{category.name}</Link>)}
       </nav>}
