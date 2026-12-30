@@ -1,10 +1,22 @@
 import { describe, expect, it } from "vitest";
 import { nextOrderStatuses } from "../../src/features/admin/order-transitions";
 import { productEditSchema, categoryEditSchema } from "../../src/features/admin/validation";
-import { dashboardMetrics } from "../../src/features/admin/dashboard";
+import { dashboardMetrics, stockAlerts } from "../../src/features/admin/dashboard";
 import type { AdminOrder, AdminProduct } from "../../src/features/admin/types";
 
 describe("gestión comercial", () => {
+  it("ordena las alertas de productos publicados sin modificar el listado", () => {
+    const products = [
+      { name: "B", status: "PUBLISHED", stock_quantity: 3 },
+      { name: "A", status: "PUBLISHED", stock_quantity: 3 },
+      { name: "Agotado", status: "PUBLISHED", stock_quantity: 0 },
+      { name: "Borrador", status: "DRAFT", stock_quantity: 0 },
+      { name: "Disponible", status: "PUBLISHED", stock_quantity: 6 },
+    ] as AdminProduct[];
+    expect(stockAlerts(products).map((product) => product.name)).toEqual(["Agotado", "A", "B"]);
+    expect(products[0].name).toBe("B");
+    expect(stockAlerts(products, 0)).toHaveLength(1);
+  });
   it("limita las transiciones de pedidos", () => {
     expect(nextOrderStatuses("PENDING")).toEqual(["CONFIRMED", "CANCELLED"]);
     expect(nextOrderStatuses("SHIPPED")).toEqual(["DELIVERED"]);

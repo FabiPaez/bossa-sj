@@ -1,5 +1,11 @@
 import type { AdminOrder, AdminProduct } from "./types";
 
+export function stockAlerts(products: AdminProduct[], threshold = 5) {
+  return products
+    .filter((product) => product.status === "PUBLISHED" && product.stock_quantity >= 0 && product.stock_quantity <= threshold)
+    .sort((a, b) => a.stock_quantity - b.stock_quantity || a.name.localeCompare(b.name, "es-AR"));
+}
+
 export function dashboardMetrics(orders: AdminOrder[], products: AdminProduct[], lowStock = 5) {
   return {
     orders: orders.length,

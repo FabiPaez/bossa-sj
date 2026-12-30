@@ -51,7 +51,8 @@ export function AdminWorkspace({ products, categories, orders, customers, paymen
       <button key={item} type="button" aria-current={tab === item ? "page" : undefined}
         onClick={() => { setTab(item); setSelected(null); setMessage(""); }}>{item}</button>)}</nav>
     {message && <p role="status">{message}</p>}
-    {tab === "Resumen" && <AdminDashboard orders={orders} products={products} />}
+    {tab === "Resumen" && <AdminDashboard orders={orders} products={products}
+      onSelectProduct={(id) => { setTab("Productos"); setSelected(id); setMessage(""); }} />}
     {tab === "Productos" && <section>
       <h2>Productos</h2>
       <div className="admin-list">{products.map((item) => <button key={item.id} type="button" onClick={() => setSelected(item.id)}>
