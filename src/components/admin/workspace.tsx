@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AdminDashboard } from "./dashboard";
 import { ProductEditor } from "./product-editor";
+import { AdminProductList } from "./product-list";
 import { CategoryEditor } from "./category-editor";
 import { OrderEditor, type OrderUpdate } from "./order-editor";
 import { CustomerList, type AdminCustomer } from "./customer-list";
@@ -55,9 +56,7 @@ export function AdminWorkspace({ products, categories, orders, customers, paymen
       onSelectProduct={(id) => { setTab("Productos"); setSelected(id); setMessage(""); }} />}
     {tab === "Productos" && <section>
       <h2>Productos</h2>
-      <div className="admin-list">{products.map((item) => <button key={item.id} type="button" onClick={() => setSelected(item.id)}>
-        {item.name} · {item.sku} · {item.status}
-      </button>)}</div>
+      <AdminProductList products={products} categories={categories} selected={selected} onSelect={setSelected} />
       <button className="solid-button" type="button" onClick={() => setSelected("new")}>Nuevo producto</button>
       {selected && <ProductEditor key={selected} initial={product || emptyProduct} categories={categories}
         onSave={(value) => actions.saveProduct(product?.id, value)} onUpload={(files) => actions.uploadImages(product?.id, files)} />}
