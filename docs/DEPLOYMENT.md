@@ -1,5 +1,13 @@
 # Entornos y despliegue
 
+## GitHub Pages
+
+GitHub Pages ofrece alojamiento estático y excluye expresamente el uso como hosting de tiendas en línea. BOSSA también necesita ejecutar las rutas de disponibilidad y checkout de Next.js en el servidor. Por estos motivos no se publica la tienda en GitHub Pages.
+
+La publicación prevista sigue siendo Cloudflare Workers con OpenNext, junto con Supabase y R2. El repositorio de GitHub conserva el código fuente.
+
+Referencias [límites de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) y [exportación estática de Next.js](https://nextjs.org/docs/app/guides/static-exports).
+
 ## Estado actual
 
 La compilación de OpenNext y la vista previa local de Workers se comprobaron en Windows. La simulación de publicación de staging con Wrangler también terminó correctamente. OpenNext advierte que su compatibilidad con Windows es parcial y recomienda WSL para mayor previsibilidad. No se publicó ningún entorno remoto.
