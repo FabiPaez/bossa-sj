@@ -60,7 +60,12 @@ export async function getProducts(options: {
   }
   const size = limit ?? PAGE_SIZE;
   const offset = ((filters?.page ?? 1) - 1) * size;
-  const { data, count, error } = await query.range(offset, offset + size - 1);
+  const { data, count, error, status } = await query.range(offset, offset + size - 1);
+  if (status === 416 && filters && filters.page > 1) {
+    const firstPage = await query.range(0, 0);
+    if (firstPage.error) return { state: "error" };
+    return { state: "ready", data: { products: [], total: firstPage.count ?? 0 } };
+  }
   if (error) return { state: "error" };
   return { state: "ready", data: { products: (data ?? []) as unknown as Product[], total: count ?? 0 } };
 }

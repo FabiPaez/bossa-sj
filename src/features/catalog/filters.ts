@@ -26,6 +26,21 @@ export function removeCatalogFilter(filters: CatalogFilters, field: RemovableCat
   return next;
 }
 
+export function catalogPageNumbers(current: number, total: number): (number | "gap")[] {
+  if (total < 1) return [];
+  const page = Math.max(1, Math.min(current, total));
+  const visible = new Set([1, total, page - 1, page, page + 1].filter((n) => n >= 1 && n <= total));
+  const numbers = [...visible].sort((a, b) => a - b);
+  const result: (number | "gap")[] = [];
+  numbers.forEach((number, index) => {
+    const previous = numbers[index - 1];
+    if (previous && number - previous === 2) result.push(previous + 1);
+    else if (previous && number - previous > 2) result.push("gap");
+    result.push(number);
+  });
+  return result;
+}
+
 type SearchParams = Record<string, string | string[] | undefined>;
 const first = (value: string | string[] | undefined) => typeof value === "string" ? value : "";
 

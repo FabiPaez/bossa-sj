@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { descendants, filterQuery, hasCatalogFilters, parseFilters, primaryImage, removeCatalogFilter, rootCategory } from "../../src/features/catalog/filters";
+import { catalogPageNumbers, descendants, filterQuery, hasCatalogFilters, parseFilters, primaryImage, removeCatalogFilter, rootCategory } from "../../src/features/catalog/filters";
 import type { Category } from "../../src/features/catalog/types";
 
 const category = (id: string, parent_id: string | null): Category => ({
@@ -7,6 +7,13 @@ const category = (id: string, parent_id: string | null): Category => ({
 });
 
 describe("filtros del catálogo", () => {
+  it("limita los números de paginación y conserva los extremos", () => {
+    expect(catalogPageNumbers(1, 0)).toEqual([]);
+    expect(catalogPageNumbers(2, 4)).toEqual([1, 2, 3, 4]);
+    expect(catalogPageNumbers(6, 12)).toEqual([1, "gap", 5, 6, 7, "gap", 12]);
+    expect(catalogPageNumbers(20, 4)).toEqual([1, 2, 3, 4]);
+  });
+
   it("quita filtros individuales y vuelve a la primera página", () => {
     const filters = parseFilters({ q: "reloj", category: "relojes", subcategory: "digitales", min: "100", page: "3", sort: "price-asc" });
     expect(filterQuery(removeCatalogFilter(filters, "category"))).toBe("?q=reloj&min=100&sort=price-asc");

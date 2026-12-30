@@ -100,8 +100,9 @@ del { color: var(--muted); font-size: .85em; margin-left: 5px; }
 .solid-button { min-height: 44px; padding: 0 18px; border: 1px solid var(--ink); background: var(--ink); color: white; }
 .result-count, .sku, .stock-label { color: var(--muted); font-size: 14px; }
 .result-count { margin-bottom: 18px; }
-.pagination { display: flex; justify-content: center; align-items: center; gap: 18px; padding: 36px 0 0; font-size: 14px; }
+.pagination { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; padding: 36px 0 0; font-size: 14px; }
 .pagination a { border-bottom: 1px solid currentColor; padding: 10px 0; }
+.pagination [aria-current="page"] { font-weight: 700; padding: 10px; background: var(--ivory); }
 .breadcrumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; color: var(--muted); font-size: 13px; }
 .breadcrumbs a { text-decoration: underline; text-underline-offset: 3px; }
 .subcategory-links { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }

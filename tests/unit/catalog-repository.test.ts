@@ -14,6 +14,20 @@ const categories: Category[] = [
 afterEach(() => { vi.unstubAllEnvs(); vi.clearAllMocks(); });
 
 describe("consulta de catálogo", () => {
+  it("recupera el total cuando la página solicitada queda fuera de rango", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://example.invalid");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "test");
+    const query = {
+      select: vi.fn().mockReturnThis(), eq: vi.fn().mockReturnThis(), order: vi.fn().mockReturnThis(),
+      range: vi.fn().mockResolvedValueOnce({ status: 416, error: { message: "range" } })
+        .mockResolvedValueOnce({ count: 15, error: null }),
+    };
+    mocks.createClient.mockReturnValue({ from: vi.fn().mockReturnValue(query) });
+    expect(await getProducts({ filters: parseFilters({ page: "9" }) }))
+      .toEqual({ state: "ready", data: { products: [], total: 15 } });
+    expect(query.range).toHaveBeenLastCalledWith(0, 0);
+  });
+
   it("informa cuando falta configuración", async () => {
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "");
     expect(await getProducts()).toEqual({ state: "unconfigured" });
