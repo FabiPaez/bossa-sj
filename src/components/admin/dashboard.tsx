@@ -3,8 +3,8 @@ import type { AdminOrder, AdminProduct } from "@/features/admin/types";
 import { orderLabels, paymentLabels } from "@/features/customer/order-labels";
 import { formatPrice, formatStoreDate } from "@/lib/format";
 
-export function AdminDashboard({ orders, products, onSelectProduct }: {
-  orders: AdminOrder[]; products: AdminProduct[]; onSelectProduct?: (id: string) => void;
+export function AdminDashboard({ orders, products, onSelectProduct, onSelectOrder }: {
+  orders: AdminOrder[]; products: AdminProduct[]; onSelectProduct?: (id: string) => void; onSelectOrder?: (id: string) => void;
 }) {
   const metrics = dashboardMetrics(orders, products);
   const alerts = stockAlerts(products);
@@ -29,6 +29,7 @@ export function AdminDashboard({ orders, products, onSelectProduct }: {
       <span>{formatStoreDate(new Date(order.created_at))}</span>
       <span>{orderLabels[order.order_status]} · {paymentLabels[order.payment_status]}</span>
       <strong>{formatPrice(order.total)}</strong>
+      {onSelectOrder && <button type="button" onClick={() => onSelectOrder(order.id)}>Ver pedido #{order.order_number}</button>}
     </li>)}</ul> : <p>No hay pedidos.</p>}
   </section>;
 }

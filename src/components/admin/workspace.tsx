@@ -54,7 +54,8 @@ export function AdminWorkspace({ products, categories, orders, customers, paymen
         onClick={() => { setTab(item); setSelected(null); setMessage(""); }}>{item}</button>)}</nav>
     {message && <p role="status">{message}</p>}
     {tab === "Resumen" && <AdminDashboard orders={orders} products={products}
-      onSelectProduct={(id) => { setTab("Productos"); setSelected(id); setMessage(""); }} />}
+      onSelectProduct={(id) => { setTab("Productos"); setSelected(id); setMessage(""); }}
+      onSelectOrder={(id) => { setTab("Pedidos"); setSelected(id); setMessage(""); }} />}
     {tab === "Productos" && <section>
       <h2>Productos</h2>
       <AdminProductList products={products} categories={categories} selected={selected} onSelect={setSelected} />
