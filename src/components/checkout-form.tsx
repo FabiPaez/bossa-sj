@@ -1,12 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent, type InputHTMLAttributes } from "react";
 import { useCartReady } from "./cart-hydration";
 import { useCart } from "@/features/cart/store";
 import { checkoutSchema, type CheckoutInput, type OrderReceipt } from "@/features/checkout/schema";
 import { formatPrice } from "@/lib/format";
 import type { PaymentInfo } from "@/features/checkout/payment-info";
+import { checkoutFieldErrors } from "@/features/checkout/field-errors";
+
+function CheckoutField({ label, error, ...input }: InputHTMLAttributes<HTMLInputElement> & { label: string; error?: string }) {
+  const errorId = `checkout-${input.name}-error`;
+  return <label>{label}
+    <input {...input} aria-invalid={error ? true : undefined} aria-describedby={error ? errorId : undefined} />
+    {error && <span id={errorId} className="field-error">{error}</span>}
+  </label>;
+}
 
 export function CheckoutForm({ paymentInfo }: { paymentInfo: PaymentInfo }) {
   const ready = useCartReady();
@@ -18,6 +27,7 @@ export function CheckoutForm({ paymentInfo }: { paymentInfo: PaymentInfo }) {
   const [error, setError] = useState("");
   const [receipt, setReceipt] = useState<OrderReceipt | null>(null);
   const [method, setMethod] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -39,9 +49,14 @@ export function CheckoutForm({ paymentInfo }: { paymentInfo: PaymentInfo }) {
         paymentMethod: value("paymentMethod"),
       });
       if (!parsed.success) {
+        const errors = checkoutFieldErrors(parsed.error.issues);
+        setFieldErrors(errors);
+        const first = Object.keys(errors)[0];
+        if (first) event.currentTarget.querySelector<HTMLInputElement>(`[name="${first}"]`)?.focus();
         setError("Revisá los datos del comprador y de entrega.");
         return;
       }
+      setFieldErrors({});
       snapshot.current = parsed.data;
     }
     setPending(true);
@@ -84,32 +99,40 @@ export function CheckoutForm({ paymentInfo }: { paymentInfo: PaymentInfo }) {
   if (!items.length) return <p>Tu carrito está vacío. <Link className="inline-link" href="/catalogo">Explorar catálogo</Link></p>;
   const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
   return <div className="cart-layout">
-    <form className="checkout-form" onSubmit={submit}>
+    <form className="checkout-form" onSubmit={submit} onChange={(event) => {
+      const name = event.target instanceof HTMLInputElement ? event.target.name : "";
+      if (name && fieldErrors[name]) setFieldErrors((previous) => {
+        const next = { ...previous };
+        delete next[name];
+        return next;
+      });
+    }}>
       <fieldset disabled={pending || retry}>
         <legend>Datos del comprador</legend>
         <div className="checkout-fields">
-          <label>Nombre<input name="firstName" autoComplete="given-name" required maxLength={200} /></label>
-          <label>Apellido<input name="lastName" autoComplete="family-name" required maxLength={200} /></label>
-          <label>Email<input name="email" type="email" autoComplete="email" required /></label>
-          <label>Teléfono<input name="phone" type="tel" autoComplete="tel" required maxLength={200} /></label>
+          <CheckoutField label="Nombre" name="firstName" autoComplete="given-name" required maxLength={200} error={fieldErrors.firstName} />
+          <CheckoutField label="Apellido" name="lastName" autoComplete="family-name" required maxLength={200} error={fieldErrors.lastName} />
+          <CheckoutField label="Email" name="email" type="email" autoComplete="email" required error={fieldErrors.email} />
+          <CheckoutField label="Teléfono" name="phone" type="tel" autoComplete="tel" required maxLength={200} error={fieldErrors.phone} />
         </div>
       </fieldset>
       <fieldset disabled={pending || retry}>
         <legend>Entrega</legend>
         <div className="checkout-fields">
-          <label>Provincia<input name="province" autoComplete="address-level1" required maxLength={200} /></label>
-          <label>Localidad<input name="city" autoComplete="address-level2" required maxLength={200} /></label>
-          <label>Calle<input name="street" autoComplete="address-line1" required maxLength={200} /></label>
-          <label>Número<input name="number" required maxLength={200} /></label>
-          <label>Departamento (opcional)<input name="apartment" autoComplete="address-line2" maxLength={100} /></label>
-          <label>Código postal<input name="postalCode" autoComplete="postal-code" required maxLength={200} /></label>
-          <label>Referencias (opcional)<input name="references" maxLength={1000} /></label>
+          <CheckoutField label="Provincia" name="province" autoComplete="address-level1" required maxLength={200} error={fieldErrors.province} />
+          <CheckoutField label="Localidad" name="city" autoComplete="address-level2" required maxLength={200} error={fieldErrors.city} />
+          <CheckoutField label="Calle" name="street" autoComplete="address-line1" required maxLength={200} error={fieldErrors.street} />
+          <CheckoutField label="Número" name="number" required maxLength={200} error={fieldErrors.number} />
+          <CheckoutField label="Departamento (opcional)" name="apartment" autoComplete="address-line2" maxLength={100} error={fieldErrors.apartment} />
+          <CheckoutField label="Código postal" name="postalCode" autoComplete="postal-code" required maxLength={200} error={fieldErrors.postalCode} />
+          <CheckoutField label="Referencias (opcional)" name="references" maxLength={1000} error={fieldErrors.references} />
         </div>
       </fieldset>
       <fieldset disabled={pending || retry}>
         <legend>Medio de pago</legend>
         <label className="payment-option"><input type="radio" name="paymentMethod" value="MERCADOPAGO_EXTERNAL" required onChange={(event) => setMethod(event.target.value)} /> MercadoPago externo</label>
         <label className="payment-option"><input type="radio" name="paymentMethod" value="BANK_TRANSFER" required onChange={(event) => setMethod(event.target.value)} /> Transferencia bancaria</label>
+        {fieldErrors.paymentMethod && <p className="field-error">{fieldErrors.paymentMethod}</p>}
         {method === "BANK_TRANSFER" && paymentInfo.bank_transfer && <p>{paymentInfo.bank_transfer}</p>}
         {method === "MERCADOPAGO_EXTERNAL" && paymentInfo.mercadopago_external && <p>{paymentInfo.mercadopago_external}</p>}
       </fieldset>
