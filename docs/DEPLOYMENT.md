@@ -18,4 +18,10 @@ Supabase Free no incluye backups automáticos diarios. Antes de operar con datos
 
 Los procedimientos y scripts están en [BACKUPS.md](BACKUPS.md). La secuencia de publicación y los pendientes están en [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md). El seguimiento de cuotas está en [COSTS.md](COSTS.md).
 
+## Verificación desde GitHub
+
+El flujo **Verificar BOSSA** se inicia manualmente desde la pestaña Actions. Ejecuta tipos, linter, pruebas comerciales, concurrencia, compilación de Workers y pruebas de navegador. Utiliza datos locales descartables y no publica servicios.
+
+La ejecución consume minutos de GitHub Actions según el plan del repositorio. La primera ejecución remota queda pendiente de comprobar.
+
 Fuentes [Workers](https://developers.cloudflare.com/workers/platform/pricing/), [R2](https://developers.cloudflare.com/r2/pricing/) y [Supabase](https://supabase.com/pricing).
