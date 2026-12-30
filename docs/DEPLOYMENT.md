@@ -10,6 +10,10 @@ Referencias [límites de GitHub Pages](https://docs.github.com/en/pages/getting-
 
 ## Estado actual
 
+La portada publicada en [bossa-sj.fitobiopaez.workers.dev](https://bossa-sj.fitobiopaez.workers.dev/) respondió correctamente en la consulta pública. El catálogo abrió y mostró el mensaje de error de carga. Esta observación no permite determinar la causa ni confirma la conexión a Supabase.
+
+La base remota y el flujo completo de compra todavía requieren validación en el entorno publicado.
+
 La compilación de OpenNext y la vista previa local de Workers se comprobaron en Windows. La simulación de publicación de staging con Wrangler también terminó correctamente. OpenNext advierte que su compatibilidad con Windows es parcial y recomienda WSL para mayor previsibilidad. No se publicó ningún entorno remoto.
 
 ## Configuración
