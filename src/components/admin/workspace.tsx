@@ -9,7 +9,7 @@ import { OrderEditor, type OrderUpdate } from "./order-editor";
 import { AdminOrderList } from "./order-list";
 import { CustomerList, type AdminCustomer } from "./customer-list";
 import { PaymentSettings } from "./payment-settings";
-import type { AdminCategory, AdminOrder, AdminProduct, CategoryEdit, ProductEdit } from "@/features/admin/types";
+import type { AdminCategory, AdminOrder, AdminProduct, CategoryEdit, ProductEdit, PublishedCatalogSummary } from "@/features/admin/types";
 import type { ProductImage } from "@/features/catalog/types";
 import type { PaymentInfo } from "@/features/checkout/payment-info";
 
@@ -23,8 +23,9 @@ const emptyCategory: CategoryEdit = {
   name: "", slug: "", description: "", image_url: "", parent_id: null, is_active: true, sort_order: 0,
 };
 
-export function AdminWorkspace({ products, categories, orders, customers, payments, actions }: {
+export function AdminWorkspace({ products, categories, orders, customers, payments, actions, catalogSummary }: {
   products: AdminProduct[]; categories: AdminCategory[]; orders: AdminOrder[]; customers: AdminCustomer[]; payments: PaymentInfo;
+  catalogSummary?: PublishedCatalogSummary;
   actions: {
     saveProduct: (id: string | undefined, product: ProductEdit) => Promise<void>;
     uploadImages: (productId: string | undefined, files: File[]) => Promise<ProductImage[]>;
@@ -53,7 +54,7 @@ export function AdminWorkspace({ products, categories, orders, customers, paymen
       <button key={item} type="button" aria-current={tab === item ? "page" : undefined}
         onClick={() => { setTab(item); setSelected(null); setMessage(""); }}>{item}</button>)}</nav>
     {message && <p role="status">{message}</p>}
-    {tab === "Resumen" && <AdminDashboard orders={orders} products={products}
+    {tab === "Resumen" && <AdminDashboard orders={orders} products={products} catalogSummary={catalogSummary}
       onSelectProduct={(id) => { setTab("Productos"); setSelected(id); setMessage(""); }}
       onSelectOrder={(id) => { setTab("Pedidos"); setSelected(id); setMessage(""); }} />}
     {tab === "Productos" && <section>

@@ -1,17 +1,19 @@
 import { dashboardMetrics, stockAlerts } from "@/features/admin/dashboard";
-import type { AdminOrder, AdminProduct } from "@/features/admin/types";
+import type { AdminOrder, AdminProduct, PublishedCatalogSummary } from "@/features/admin/types";
 import { orderLabels, paymentLabels } from "@/features/customer/order-labels";
 import { formatPrice, formatStoreDate } from "@/lib/format";
 
-export function AdminDashboard({ orders, products, onSelectProduct, onSelectOrder }: {
+export function AdminDashboard({ orders, products, catalogSummary, onSelectProduct, onSelectOrder }: {
   orders: AdminOrder[]; products: AdminProduct[]; onSelectProduct?: (id: string) => void; onSelectOrder?: (id: string) => void;
+  catalogSummary?: PublishedCatalogSummary;
 }) {
   const metrics = dashboardMetrics(orders, products);
+  const catalog = catalogSummary ?? metrics;
   const alerts = stockAlerts(products);
   const cards = [
     ["Pedidos totales", metrics.orders], ["Pendientes", metrics.pending], ["Confirmados", metrics.confirmed],
     ["Importe solicitado", formatPrice(metrics.requested)], ["Importe cobrado", formatPrice(metrics.paid)],
-    ["Productos publicados", metrics.published], ["Agotados", metrics.soldOut], ["Stock bajo", metrics.lowStock],
+    ["Productos publicados", catalog.published], ["Agotados", catalog.soldOut], ["Stock bajo", catalog.lowStock],
   ];
   const recent = [...orders].sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at)).slice(0, 10);
   return <section className="admin-dashboard">

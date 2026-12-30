@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { descendants, PAGE_SIZE, type CatalogFilters } from "./filters";
 import type { CatalogResult, Category, Product } from "./types";
 import { getSupabaseProjectUrl } from "@/lib/supabase-url";
+import type { PublishedCatalogSummary } from "@/features/admin/types";
 
 function database() {
   const url = getSupabaseProjectUrl();
@@ -12,6 +13,19 @@ function database() {
 
 const categoryFields = "id,name,slug,description,image_url,parent_id,sort_order";
 const productFields = "id,sku,name,slug,description,price,compare_at_price,category_id,stock_quantity,is_featured,created_at,product_images(id,public_url,alt_text,sort_order,is_primary)";
+
+export async function getPublishedCatalogSummary(): Promise<CatalogResult<PublishedCatalogSummary>> {
+  const db = database();
+  if (!db) return { state: "unconfigured" };
+  const published = () => db.from("products").select("id", { count: "exact", head: true }).eq("status", "PUBLISHED");
+  const [all, soldOut, lowStock] = await Promise.all([
+    published(), published().eq("stock_quantity", 0), published().gt("stock_quantity", 0).lte("stock_quantity", 5),
+  ]);
+  if (all.error || soldOut.error || lowStock.error || all.count === null || soldOut.count === null || lowStock.count === null) {
+    return { state: "error" };
+  }
+  return { state: "ready", data: { published: all.count, soldOut: soldOut.count, lowStock: lowStock.count } };
+}
 
 export const getCategories = cache(async (): Promise<CatalogResult<Category[]>> => {
   const db = database();

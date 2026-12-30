@@ -3,6 +3,7 @@ import type { OrderSummary } from "@/features/customer/types";
 
 export type AdminCategory = Category & { is_active: boolean };
 export type AdminProduct = Product & { status: "DRAFT" | "PUBLISHED" | "ARCHIVED" };
+export type PublishedCatalogSummary = { published: number; soldOut: number; lowStock: number };
 export type ProductEdit = {
   sku: string; name: string; slug: string; description: string; price: number;
   compare_at_price: number | null; category_id: string; stock_quantity: number;
