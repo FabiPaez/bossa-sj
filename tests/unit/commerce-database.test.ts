@@ -37,6 +37,18 @@ async function stock(id: string) {
 }
 
 describe("transacciones comerciales locales", () => {
+  it("carga productos de prueba con imagen provisional sin duplicarlos", async () => {
+    const seed = await readFile(join(process.cwd(), "supabase", "seed.sql"), "utf8");
+    const demo = await readFile(join(process.cwd(), "supabase", "demo_products.sql"), "utf8");
+    await db.exec(seed);
+    await db.exec(demo);
+    await db.exec(demo);
+    const result = await db.query<{ count: number }>(
+      "select count(*)::int as count from public.products p join public.product_images i on i.product_id=p.id where p.sku like 'DEMO-%' and p.status='PUBLISHED'",
+    );
+    expect(result.rows[0].count).toBe(4);
+  });
+
   it("calcula importes, descuenta stock y conserva el pedido al reintentar", async () => {
     const { id } = await product(3);
     const request = randomUUID();
