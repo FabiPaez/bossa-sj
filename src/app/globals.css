@@ -81,6 +81,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .product-image { aspect-ratio: 4 / 5; }
 .product-image img, .gallery-main img { width: 100%; height: 100%; object-fit: cover; }
 .product-placeholder { position: relative; display: grid; place-items: center; width: 100%; height: 100%; background: var(--ivory); color: #817970; }
+.product-photo-fallback { display: block; width: 100%; height: 100%; }
 .placeholder-frame { display: grid; place-items: center; width: 55%; aspect-ratio: 1; border: 1px solid #b6b0a8; border-radius: 50%; font: italic 400 clamp(48px, 8vw, 130px)/1 Georgia, serif; }
 .placeholder-caption { position: absolute; right: 12px; bottom: 12px; font-size: 9px; letter-spacing: .18em; color: #514c47; }
 .product-card h3 { margin: 12px 0 4px; font-size: 16px; font-weight: 500; overflow-wrap: anywhere; }

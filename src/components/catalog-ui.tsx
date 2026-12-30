@@ -4,6 +4,9 @@ import { formatPrice } from "@/lib/format";
 import { primaryImage } from "@/features/catalog/filters";
 import type { CatalogResult, Category, Product } from "@/features/catalog/types";
 import { ProductPlaceholder } from "./product-placeholder";
+import { ProductPhoto } from "./product-photo";
+
+export { ProductPhoto } from "./product-photo";
 
 export function CatalogNotice({ state }: { state: Exclude<CatalogResult<unknown>["state"], "ready"> }) {
   return <p className="catalog-notice" role="status">
@@ -25,12 +28,6 @@ export function ProductCard({ product }: { product: Product }) {
       </Link>
     </article>
   );
-}
-
-export function ProductPhoto({ src, alt, eager = false }: { src: string; alt: string; eager?: boolean }) {
-  // R2 delivers the stored image directly, including when a custom domain is used.
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src={src} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" width={800} height={1000} />;
 }
 
 export function CategoryTile({ category, index }: { category: Category; index: number }) {
