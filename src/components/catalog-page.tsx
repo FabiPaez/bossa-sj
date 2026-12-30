@@ -22,6 +22,12 @@ export async function CatalogPage({ filters, title = "Catálogo", description, c
       {childrenCategories.length > 0 && <nav className="subcategory-links" aria-label="Subcategorías">
         {childrenCategories.map((category) => <Link key={category.id} href={`/categorias/${category.slug}`}>{category.name}</Link>)}
       </nav>}
+      {categories.state === "error" && <p className="catalog-notice" role="status">
+        No pudimos cargar las categorías. Recargá la página para reintentar.
+      </p>}
+      {categories.state === "ready" && list.length === 0 && <p className="catalog-notice" role="status">
+        Todavía no hay categorías disponibles.
+      </p>}
       <CatalogFilterForm key={filterQuery(filters)} categories={list} filters={filters} />
       {result.state !== "ready" ? <CatalogNotice state={result.state} /> :
         result.data.products.length ? <>
