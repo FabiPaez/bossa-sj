@@ -11,6 +11,11 @@ export type CatalogFilters = {
   page: number;
 };
 
+export function hasCatalogFilters(filters: CatalogFilters): boolean {
+  return Boolean(filters.q || filters.category || filters.subcategory ||
+    filters.min !== undefined || filters.max !== undefined || filters.page > 1);
+}
+
 type SearchParams = Record<string, string | string[] | undefined>;
 const first = (value: string | string[] | undefined) => typeof value === "string" ? value : "";
 

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CatalogFilterForm } from "./catalog-filters";
 import { CatalogCategories } from "./catalog-categories";
 import { CatalogNotice, ProductCard } from "./catalog-ui";
-import { filterQuery, PAGE_SIZE, type CatalogFilters } from "@/features/catalog/filters";
+import { filterQuery, hasCatalogFilters, PAGE_SIZE, type CatalogFilters } from "@/features/catalog/filters";
 import { getCategories, getProducts } from "@/features/catalog/repository";
 import type { Category } from "@/features/catalog/types";
 
@@ -35,7 +35,9 @@ export async function CatalogPage({ filters, title = "Catálogo", description, c
         result.data.products.length ? <>
           <p className="result-count">{result.data.total} productos</p>
           <div className="product-grid">{result.data.products.map((product) => <ProductCard key={product.id} product={product} />)}</div>
-        </> : <p className="catalog-notice">No hay productos para estos filtros. <Link className="inline-link" href="/catalogo">Ver todo el catálogo</Link></p>}
+        </> : hasCatalogFilters(filters) ?
+          <p className="catalog-notice">No hay productos para estos filtros. <Link className="inline-link" href="/catalogo">Ver todo el catálogo</Link></p> :
+          <p className="catalog-notice" role="status">Todavía no hay productos publicados.</p>}
       {pages > 1 && <nav className="pagination" aria-label="Paginación">
         {filters.page > 1 && <Link href={`/catalogo${filterQuery(filters, filters.page - 1)}`}>Anterior</Link>}
         <span>Página {filters.page} de {pages}</span>
