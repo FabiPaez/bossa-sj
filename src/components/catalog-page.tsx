@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CatalogFilterForm } from "./catalog-filters";
 import { CatalogCategories } from "./catalog-categories";
+import { CatalogActiveFilters } from "./catalog-active-filters";
 import { CatalogNotice, ProductCard } from "./catalog-ui";
 import { filterQuery, hasCatalogFilters, PAGE_SIZE, type CatalogFilters } from "@/features/catalog/filters";
 import { getCategories, getProducts } from "@/features/catalog/repository";
@@ -31,6 +32,7 @@ export async function CatalogPage({ filters, title = "Catálogo", description, c
         Todavía no hay categorías disponibles.
       </p>}
       <CatalogFilterForm key={filterQuery(filters)} categories={list} filters={filters} />
+      <CatalogActiveFilters filters={filters} categories={list} />
       {result.state !== "ready" ? <CatalogNotice state={result.state} /> :
         result.data.products.length ? <>
           <p className="result-count">{result.data.total} productos</p>

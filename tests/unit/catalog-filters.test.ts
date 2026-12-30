@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { descendants, filterQuery, hasCatalogFilters, parseFilters, primaryImage, rootCategory } from "../../src/features/catalog/filters";
+import { descendants, filterQuery, hasCatalogFilters, parseFilters, primaryImage, removeCatalogFilter, rootCategory } from "../../src/features/catalog/filters";
 import type { Category } from "../../src/features/catalog/types";
 
 const category = (id: string, parent_id: string | null): Category => ({
@@ -7,6 +7,13 @@ const category = (id: string, parent_id: string | null): Category => ({
 });
 
 describe("filtros del catálogo", () => {
+  it("quita filtros individuales y vuelve a la primera página", () => {
+    const filters = parseFilters({ q: "reloj", category: "relojes", subcategory: "digitales", min: "100", page: "3", sort: "price-asc" });
+    expect(filterQuery(removeCatalogFilter(filters, "category"))).toBe("?q=reloj&min=100&sort=price-asc");
+    expect(filterQuery(removeCatalogFilter(filters, "min"))).toBe("?q=reloj&category=relojes&subcategory=digitales&sort=price-asc");
+    expect(filters.page).toBe(3);
+  });
+
   it("distingue filtros activos de un catálogo vacío", () => {
     expect(hasCatalogFilters(parseFilters({}))).toBe(false);
     expect(hasCatalogFilters(parseFilters({ min: "0" }))).toBe(true);

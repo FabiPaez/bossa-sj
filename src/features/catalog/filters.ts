@@ -16,6 +16,16 @@ export function hasCatalogFilters(filters: CatalogFilters): boolean {
     filters.min !== undefined || filters.max !== undefined || filters.page > 1);
 }
 
+export type RemovableCatalogFilter = "q" | "category" | "subcategory" | "min" | "max";
+
+export function removeCatalogFilter(filters: CatalogFilters, field: RemovableCatalogFilter): CatalogFilters {
+  const next = { ...filters, page: 1 };
+  if (field === "min" || field === "max") delete next[field];
+  else next[field] = "";
+  if (field === "category") next.subcategory = "";
+  return next;
+}
+
 type SearchParams = Record<string, string | string[] | undefined>;
 const first = (value: string | string[] | undefined) => typeof value === "string" ? value : "";
 
