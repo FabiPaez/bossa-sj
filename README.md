@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BOSSA
 
-## Getting Started
+Tienda de accesorios de moda para Argentina. La Fase 2 incorpora el catálogo público sobre la base de Next.js, la PWA y el modelo comercial.
 
-First, run the development server:
+## Desarrollo local
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Requiere Node.js 24 y npm.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. Ejecutar `npm ci`.
+2. Copiar `.env.example` a `.env.local` cuando estén disponibles los servicios.
+3. Ejecutar `npm run dev` y abrir [localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+La portada funciona sin servicios externos y muestra el estado de conexión del catálogo. Para consultar productos reales, configurar `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` en el entorno de compilación y desarrollo. Configurar `NEXT_PUBLIC_SITE_URL` con el dominio público para SEO. La base debe contener las tablas comerciales y categorías iniciales.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Las cuentas y los pedidos se incorporarán en las fases siguientes.
 
-## Learn More
+## Verificaciones
 
-To learn more about Next.js, take a look at the following resources:
+- `npm run typecheck` comprueba TypeScript.
+- `npm run lint` ejecuta ESLint.
+- `npm test` ejecuta las pruebas unitarias.
+- `npm run build` compila Next.js.
+- `npm run test:e2e` comprueba la portada compilada con Chrome instalado. Ejecutar después de la compilación.
+- `npm run build:worker` genera el paquete para Workers.
+- `npm run preview:worker` inicia la vista previa local de Workers.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Consultar [arquitectura](docs/ARCHITECTURE.md), [datos](docs/DATABASE.md) y [despliegue](docs/DEPLOYMENT.md).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+La migración está pendiente de revisión de permisos y validación en Supabase. No se aplicó a ningún servicio remoto.

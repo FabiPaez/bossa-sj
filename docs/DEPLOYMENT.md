@@ -1,0 +1,21 @@
+# Entornos y despliegue
+
+## Estado actual
+
+La compilación de OpenNext y la vista previa local de Workers se comprobaron en Windows. La simulación de publicación de staging con Wrangler también terminó correctamente. OpenNext advierte que su compatibilidad con Windows es parcial y recomienda WSL para mayor previsibilidad. No se publicó ningún entorno remoto.
+
+## Configuración
+
+Las variables disponibles figuran en `.env.example`. Los valores de Supabase, R2 y dominio los proporciona el propietario. El proyecto de desarrollo y el de producción deben usar recursos separados.
+
+Para validar el paquete local, ejecutar `npm run build:worker` y `npm run preview:worker`. La publicación queda para la fase de despliegue, una vez completados los módulos y las verificaciones pendientes.
+
+## Costos
+
+Workers Paid tiene un mínimo publicado de USD 5 mensuales. R2 Standard incluye 10 GB-mes, un millón de operaciones clase A y diez millones clase B al mes. Supabase Free incluye 500 MB de base y 5 GB de salida. Revisar las cuotas vigentes antes de publicar.
+
+Supabase Free no incluye backups automáticos diarios. Antes de operar con datos reales se deberá establecer un procedimiento de exportación y restauración de la base y de copia de fotografías.
+
+Los procedimientos y scripts están en [BACKUPS.md](BACKUPS.md). La secuencia de publicación y los pendientes están en [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md). El seguimiento de cuotas está en [COSTS.md](COSTS.md).
+
+Fuentes [Workers](https://developers.cloudflare.com/workers/platform/pricing/), [R2](https://developers.cloudflare.com/r2/pricing/) y [Supabase](https://supabase.com/pricing).
