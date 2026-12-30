@@ -1,5 +1,5 @@
 -- Datos ficticios para una prueba de catálogo. No contiene fotografías.
--- Requiere las categorías de seed.sql y el recurso público indicado abajo.
+-- Requiere las categorías de seed.sql. La ilustración SVG está incorporada.
 -- Los SKU existentes se conservan sin cambios al repetir la consulta.
 with demo(sku, name, slug, category_slug, price, stock, description) as (
   values
@@ -16,6 +16,7 @@ inserted as (
   returning id, sku
 )
 insert into public.product_images (product_id, storage_key, public_url, alt_text, sort_order, is_primary)
-select id, 'demo-placeholder/' || sku, 'https://bossa-sj.fitobiopaez.workers.dev/images/product-placeholder.svg',
+select id, 'demo-placeholder/' || sku,
+  'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20800%201000%22%3E%3Crect%20width=%22800%22%20height=%221000%22%20fill=%22%23f7f7f5%22/%3E%3Ctext%20x=%22400%22%20y=%22500%22%20text-anchor=%22middle%22%20font-size=%2280%22%3EBOSSA%3C/text%3E%3C/svg%3E',
   'Imagen provisional BOSSA', 0, true
 from inserted;
