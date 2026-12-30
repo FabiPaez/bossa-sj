@@ -1,6 +1,6 @@
 # BOSSA
 
-Tienda de accesorios de moda para Argentina. La Fase 2 incorpora el catálogo público sobre la base de Next.js, la PWA y el modelo comercial.
+Tienda de accesorios de moda para Argentina, desarrollada con Next.js. Incluye catálogo público, carrito, checkout para invitados, PWA y modelo comercial en PostgreSQL.
 
 ## Desarrollo local
 
@@ -12,7 +12,7 @@ Requiere Node.js 24 y npm.
 
 La portada funciona sin servicios externos y muestra el estado de conexión del catálogo. Para consultar productos reales, configurar `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` en el entorno de compilación y desarrollo. Configurar `NEXT_PUBLIC_SITE_URL` con el dominio público para SEO. La base debe contener las tablas comerciales y categorías iniciales.
 
-Las cuentas y los pedidos se incorporarán en las fases siguientes.
+El checkout requiere la base comercial configurada. Las cuentas y el panel administrativo aún tienen integraciones pendientes. Consultar la [lista de publicación](docs/RELEASE_CHECKLIST.md) antes de desplegar.
 
 ## Verificaciones
 
@@ -26,4 +26,6 @@ Las cuentas y los pedidos se incorporarán en las fases siguientes.
 
 Consultar [arquitectura](docs/ARCHITECTURE.md), [datos](docs/DATABASE.md) y [despliegue](docs/DEPLOYMENT.md).
 
-La migración está pendiente de revisión de permisos y validación en Supabase. No se aplicó a ningún servicio remoto.
+El [informe de pruebas](docs/TEST_REPORT.md) distingue las verificaciones locales de las pendientes. La [aceptación móvil](docs/MOBILE_ACCEPTANCE.md) requiere Android e iPhone físicos.
+
+Las migraciones se probaron localmente. No se aplicaron a un servicio remoto.
